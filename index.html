@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Наше портфолио</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--em:#10b981;--dgr:#064e3b;--lgr:#d1fae5;--gr:#047857}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:linear-gradient(160deg,#ecfdf5 0%,#d1fae5 50%,#a7f3d0 100%);min-height:100vh;color:#064e3b;padding:20px;overflow-x:hidden}
+.hero{text-align:center;padding:40px 15px 30px}
+h1{font-size:clamp(1.8rem,6vw,3.5rem);background:linear-gradient(90deg,#047857,#10b981,#059669);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:800;letter-spacing:1px;animation:fadeDown .8s ease}
+.sub{color:#047857;margin-top:10px;font-size:.95rem;opacity:.85}
+.nav{display:flex;gap:15px;justify-content:center;margin-top:25px;flex-wrap:wrap}
+.btn{border:none;padding:14px 34px;font-size:1rem;font-weight:700;letter-spacing:1.5px;border-radius:50px;cursor:pointer;background:linear-gradient(135deg,#059669,#10b981);color:#fff;box-shadow:0 8px 20px rgba(5,150,105,.35);transition:.3s;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(5,150,105,.5)}
+.btn:active{transform:translateY(0)}
+.btn::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#10b981,#34d399);opacity:0;transition:.3s}
+.btn:hover::after{opacity:1}
+.btn span{position:relative;z-index:1}
+section{max-width:1000px;margin:0 auto;padding:30px 0;animation:fadeUp .7s ease}
+.hidden{display:none}
+.card{background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-radius:20px;padding:30px;box-shadow:0 10px 40px rgba(6,78,59,.12);margin-bottom:25px;border:1px solid rgba(16,185,129,.2)}
+.proj-head{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.logo{width:80px;height:80px;border-radius:18px;object-fit:cover;box-shadow:0 6px 18px rgba(5,150,105,.3);background:#fff}
+.proj-title h2{font-size:clamp(1.3rem,4vw,1.9rem);color:#064e3b}
+.badge{display:inline-block;margin-top:8px;padding:5px 14px;border-radius:30px;background:linear-gradient(135deg,#fef3c7,#fde68a);color:#92400e;font-size:.78rem;font-weight:700;letter-spacing:.5px}
+.screen{width:100%;border-radius:14px;margin:18px 0;cursor:zoom-in;box-shadow:0 8px 26px rgba(6,78,59,.2);transition:.3s;display:block}
+.screen:hover{transform:scale(1.01)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+.feat{background:linear-gradient(135deg,#ecfdf5,#d1fae5);border-radius:14px;padding:16px;border-left:4px solid #10b981;transition:.3s}
+.feat:hover{transform:translateX(4px);box-shadow:0 6px 18px rgba(5,150,105,.18)}
+.feat h3{font-size:.95rem;color:#065f46;margin-bottom:6px}
+.feat p{font-size:.84rem;color:#047857;line-height:1.5}
+p.desc{line-height:1.7;color:#065f46;font-size:.95rem}
+.acc{background:rgba(255,255,255,.9);border-radius:16px;margin-bottom:12px;overflow:hidden;box-shadow:0 4px 16px rgba(6,78,59,.1);border:1px solid rgba(16,185,129,.2)}
+.acc-q{padding:18px 22px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:700;color:#065f46;transition:.3s;gap:12px}
+.acc-q:hover{background:rgba(16,185,129,.08)}
+.acc-q .ico{font-size:1.4rem;color:#10b981;transition:.3s;flex-shrink:0;line-height:1}
+.acc.open .ico{transform:rotate(45deg)}
+.acc-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s ease;padding:0 22px;color:#047857;line-height:1.65;font-size:.92rem}
+.acc.open .acc-a{max-height:400px;padding:0 22px 20px}
+.modal{position:fixed;inset:0;background:rgba(4,47,36,.85);display:none;align-items:center;justify-content:center;z-index:100;padding:20px;cursor:zoom-out;animation:fadeIn .3s}
+.modal.on{display:flex}
+.modal img{max-width:95vw;max-height:92vh;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:zoomIn .35s ease}
+footer{text-align:center;padding:30px;color:#047857;font-size:.85rem;opacity:.8}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes zoomIn{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+@media(max-width:600px){.card{padding:20px}.btn{padding:12px 26px;font-size:.9rem}.logo{width:60px;height:60px}}
+</style>
+</head>
+<body>
+<header class="hero">
+<h1>Наше портфолио</h1>
+<p class="sub">Команда из 6 участников — сайты и Telegram-боты</p>
+<div class="nav">
+<button class="btn" id="bProj"><span>ПРОЕКТЫ</span></button>
+<button class="btn" id="bFaq"><span>ВОПРОСЫ</span></button>
+</div>
+</header>
+
+<main>
+<section id="projects" class="hidden">
+<div class="card">
+<div class="proj-head">
+<img class="logo" src="assets/6edbaaf9f40eebc5816dae2f709c4806cbd920214586070212749f58fe37b2e4.png" alt="Логотип проекта">
+<div class="proj-title">
+<h2>АНДРЕЙ &amp; СОНЯ AI</h2>
+<span class="badge">🚧 Активная разработка</span>
+</div>
+</div>
+<p class="desc">Проект высокой технической сложности, объединяющий собственный интерфейс, интеграцию нейросетей и инструменты управления разработкой. Часть функций реализована, часть находится в активной разработке — мы не выдаём запланированное за готовое.</p>
+<img class="screen" src="assets/07b58c09c6766c621a13994127500e89c96ce2d4b3eabe23c9401257a1def6fd.png" alt="Скриншот программы (нажмите для увеличения)" id="shot">
+<p class="desc" style="font-size:.82rem;text-align:center;margin-bottom:10px;opacity:.8">👆 Нажмите на скриншот для увеличения</p>
+<div class="grid">
+<div class="feat"><h3>🖥️ Собственный интерфейс</h3><p>Разработка собственного пользовательского интерфейса без готовых тяжёлых фреймворков.</p></div>
+<div class="feat"><h3>🧠 Интеграция нейросетей</h3><p>Подключение и оркестрация ИИ-моделей для задач проекта.</p></div>
+<div class="feat"><h3>📊 Управление проектами</h3><p>Собственные инструменты планирования и контроля задач команды.</p></div>
+<div class="feat"><h3>⚙️ Автоматизация программирования</h3><p>Автоматизация рутинных процессов разработки.</p></div>
+<div class="feat"><h3>🔒 Системы безопасности</h3><p>Продумывание защиты данных и доступа. Часть контуров в разработке.</p></div>
+<div class="feat"><h3>🔄 Высокая сложность</h3><p>Комплексная архитектура, требующая слаженной работы команды.</p></div>
+</div>
+</div>
+</section>
+
+<section id="faq" class="hidden">
+<div class="card">
+<h2 style="color:#064e3b;margin-bottom:20px;font-size:1.4rem;">Частые вопросы</h2>
+<div class="acc"><div class="acc-q">Кто мы такие?<span class="ico">+</span></div><div class="acc-a">Мы — начинающая дружная команда из 6 участников, создающая сайты и Telegram-ботов на заказ.</div></div>
+<div class="acc"><div class="acc-q">Какие услуги вы оказываете?<span class="ico">+</span></div><div class="acc-a">Разработка сайтов и Telegram-ботов на заказ. Работаем быстро, качественно и в кратчайшие сроки.</div></div>
+<div class="acc"><div class="acc-q">Сколько стоит работа?<span class="ico">+</span></div><div class="acc-a">Мы стремимся к приятным ценам. Стоимость и сроки согласовываются индивидуально по каждому проекту.</div></div>
+<div class="acc"><div class="acc-q">Как быстро вы выполняете заказы?<span class="ico">+</span></div><div class="acc-a">Стремимся выполнять работу в кратчайшие сроки — конкретные сроки фиксируем при согласовании проекта.</div></div>
+<div class="acc"><div class="acc-q">Что с проектом АНДРЕЙ &amp; СОНЯ AI?<span class="ico">+</span></div><div class="acc-a">Проект в активной разработке. Реализована и продолжает развиваться собственная архитектура; запланированные функции мы честно отмечаем как находящиеся в разработке.</div></div>
+</div>
+</section>
+</main>
+
+<footer>© Наша команда · Сайты и Telegram-боты на заказ</footer>
+
+<div class="modal" id="modal"><img src="assets/07b58c09c6766c621a13994127500e89c96ce2d4b3eabe23c9401257a1def6fd.png" alt="Скриншот программы"></div>
+
+<script>
+const proj=document.getElementById('projects'),faq=document.getElementById('faq');
+document.getElementById('bProj').onclick=()=>{proj.classList.remove('hidden');faq.classList.add('hidden');proj.scrollIntoView({behavior:'smooth',block:'start'})};
+document.getElementById('bFaq').onclick=()=>{faq.classList.remove('hidden');proj.classList.add('hidden');faq.scrollIntoView({behavior:'smooth',block:'start'})};
+document.querySelectorAll('.acc-q').forEach(q=>q.onclick=()=>{const a=q.parentElement,open=a.classList.contains('open');document.querySelectorAll('.acc').forEach(x=>x.classList.remove('open'));if(!open)a.classList.add('open')});
+const modal=document.getElementById('modal');
+document.getElementById('shot').onclick=()=>modal.classList.add('on');
+modal.onclick=()=>modal.classList.remove('on');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('on')});
+</script>
+</body>
+</html>
